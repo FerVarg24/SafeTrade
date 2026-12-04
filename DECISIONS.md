@@ -23,3 +23,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796358549 | ST-007 | ruta solo al pulsar Iniciar ruta segura; cada pestaña sigue al paso del trato vía storage | Why: criterio literal de la aceptación; el cambio de estado sincroniza las dos pestañas
 - 1796359323 | ST-009 | token FNV-1a por periodo de 30 s, sin servidor | Why: determinista y comprobable con page.clock
 - 1796404570 | ST-010 | imprimir con @media print en el componente (globals.css es de ST-003) | Why: fuera de Paths
+- 1796407652 | ST-014 | correr contra npm start reutilizado por webServer | Why: playwright.config.ts fuera de Paths

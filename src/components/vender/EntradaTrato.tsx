@@ -1,11 +1,12 @@
 'use client';
 
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { ButtonLink, PageHeader, PageLayout, Surface } from '@/components/ui';
 import { verificar } from '@/lib/trade/machine';
 import { actualizarTrato, useActor, useTrato, useUsuario } from '@/lib/trade/store';
 import type { EstadoTrato, Rol } from '@/lib/trade/types';
+import { useEnCliente } from './cliente';
 
 const PASO_POR_ESTADO: Partial<Record<EstadoTrato, string>> = {
   verificado: 'match',
@@ -29,10 +30,8 @@ export function EntradaTrato() {
   const trato = useTrato(id);
   const vendedor = useUsuario(trato?.vendedorId ?? '');
   const comprador = useUsuario(trato?.compradorId ?? '');
-  const [montado, setMontado] = useState(false);
+  const montado = useEnCliente();
   const rol: Rol = como === 'vendedor' || como === 'comprador' ? como : (actor ?? 'comprador');
-
-  useEffect(() => setMontado(true), []);
 
   useEffect(() => {
     if (!montado || !trato || !vendedor || !comprador) return;

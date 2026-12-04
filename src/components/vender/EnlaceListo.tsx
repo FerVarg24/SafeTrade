@@ -1,10 +1,11 @@
 'use client';
 
 import { Copy, InstagramLogo, WhatsappLogo } from '@phosphor-icons/react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Button, Chip, MoneyAmount, PageHeader, PageLayout, Surface, buttonClass } from '@/components/ui';
 import { calcularComprobante, formatoMXN } from '@/lib/trade/fees';
 import type { Trato, Usuario } from '@/lib/trade/types';
+import { useOrigen } from './cliente';
 
 type Copia = 'nada' | 'ok' | 'error';
 
@@ -18,14 +19,11 @@ async function copiar(texto: string): Promise<boolean> {
 }
 
 export function EnlaceListo({ trato, vendedor, onOtro }: { trato: Trato; vendedor: Usuario; onOtro: () => void }) {
-  const [enlace, setEnlace] = useState('');
+  const origen = useOrigen();
+  const enlace = origen ? `${origen}/t/${trato.id}?como=comprador` : '';
   const [copia, setCopia] = useState<Copia>('nada');
   const campo = useRef<HTMLElement>(null);
   const { comision, neto } = calcularComprobante(trato, vendedor.plan);
-
-  useEffect(() => {
-    setEnlace(`${window.location.origin}/t/${trato.id}?como=comprador`);
-  }, [trato.id]);
 
   async function alCopiar() {
     const ok = await copiar(enlace);

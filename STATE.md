@@ -1,9 +1,9 @@
 # STATE
 
 Phase: execution
-Updated: 1796405977
-AVAILABLE: ST-012 ST-013 ST-014 ST-015 ST-017 
-CLAIMED: -
+Updated: 1796405989
+AVAILABLE: ST-013 ST-014 ST-015 ST-017 
+CLAIMED: ST-012 
 BLOCKED: -
 REVIEW: ST-010 
 INTEGRATED: ST-001 ST-002 ST-003 ST-004 ST-005 ST-006 ST-007 ST-008 ST-009 ST-011 ST-016 
@@ -11,6 +11,7 @@ CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
 ST-010 | REVIEW | fer-2 | until 1796418970
+ST-012 | CLAIMED | fer-1 | until 1796408689
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):

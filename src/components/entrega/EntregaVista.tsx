@@ -196,7 +196,7 @@ export function EntregaVista() {
       header={
         <PageHeader
           title="Entrega en el punto"
-          lead={`Revisa la ${trato.concepto.toLowerCase()} antes de escanear. Al confirmar, ${vendedor.nombre.split(' ')[0]} recibe el pago.`}
+          lead={`Revisa el artículo antes de escanear. Al confirmar, ${vendedor.nombre.split(' ')[0]} recibe el pago.`}
           meta={idChip}
         />
       }
@@ -204,7 +204,7 @@ export function EntregaVista() {
         <Surface className="flex flex-col gap-4">
           <div
             role={escaneando ? 'status' : undefined}
-            className="flex aspect-square w-full items-center justify-center rounded-md border-2 border-dashed border-line-strong p-6 text-center text-text-2"
+            className="flex aspect-[4/3] w-full items-center justify-center rounded-md border-2 border-dashed border-line-strong p-6 text-center text-text-2"
           >
             {escaneando
               ? `Escaneando el código de ${vendedor.nombre.split(' ')[0]}…`

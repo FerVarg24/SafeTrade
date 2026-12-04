@@ -77,8 +77,8 @@ Max-Worktree-Agents: 6
 Blackbox: on
 Live-URL: -
 Additive-Paths: -
-UI-Paths: app/, components/, src/app/, src/components/
-Test-First: yes
+UI-Paths: -
+Test-First: no
 Design-Max-WebGL: 0
 ```
 Start-Epoch: 1796353200

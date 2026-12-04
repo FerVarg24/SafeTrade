@@ -17,3 +17,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796356703 | ST-004 | /t/[id] aplica verificar() cuando ambos verificados (contrato msg #18 a ST-005) | Why: una sola entrada decide el paso del trato
 - 1796356858 | ST-005 | verificar() solo si borrador; spec por localhost | Why: contrato con ST-004; Next 16 dev bloquea 127.0.0.1
 - 1796357180 | ST-004 | spec con test.use baseURL localhost como ST-005; firma del landing en el hero | Why: Next 16 dev no hidrata en 127.0.0.1; P1 del critic
+- 1796357262 | deadline decision/ST-003-1796355999/1796356899 | BLOCKED_OTHER_TASK | Option: Direction R1-v2 'Etiqueta y mapa'; Why: Fer la eligió viendo las 4 capturas: 'Me gusta el segundo, no hagas mas, deja solo ese' (sin ronda cruzada, a pedido de Fer). Botón principal turquesa (Fer lo confirmó); el cobalto de la v2 pasa a color de marca; base oscura; R1 de 4 variantes (~240k tokens aprobados por Fer); no money, accounts, publishing or scope expansion.

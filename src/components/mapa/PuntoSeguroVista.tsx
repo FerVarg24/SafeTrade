@@ -1,7 +1,7 @@
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, ButtonLink, Chip, cx, PageHeader, PageLayout } from '@/components/ui';
 import { useEnCliente } from '@/components/vender/cliente';
 import { confirmarPunto } from '@/lib/trade/machine';
@@ -40,6 +40,16 @@ export function PuntoSeguroVista() {
   const [ruta, setRuta] = useState(false);
   const [sinTeselas, setSinTeselas] = useState(false);
   const [error, setError] = useState('');
+  const mapa = useRef<HTMLDivElement>(null);
+
+  function iniciarRuta() {
+    setRuta(true);
+    // A 390 el mapa queda arriba del panel: subimos para que la ruta se vea al dibujarse.
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      mapa.current?.scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' });
+    }
+  }
 
   const todos = useMemo(
     () =>
@@ -182,7 +192,7 @@ export function PuntoSeguroVista() {
               </p>
             ) : null}
             <div className="grid grid-cols-2 gap-2">
-              <Button variant="ghost" size="sm" aria-pressed={ruta} onClick={() => setRuta(true)}>
+              <Button variant="ghost" size="sm" aria-pressed={ruta} onClick={iniciarRuta}>
                 Iniciar ruta segura
               </Button>
               <Button variant="ghost" size="sm" aria-pressed={soloPlazas} onClick={() => setSoloPlazas((v) => !v)}>
@@ -193,15 +203,17 @@ export function PuntoSeguroVista() {
         </>
       }
     >
-      <Mapa
-        a={a}
-        b={b}
-        sugerencias={visibles}
-        elegidoId={elegido?.punto.id ?? ''}
-        ruta={ruta}
-        onElegir={setElegidoId}
-        onTeselasFallaron={() => setSinTeselas(true)}
-      />
+      <div ref={mapa} className="size-full">
+        <Mapa
+          a={a}
+          b={b}
+          sugerencias={visibles}
+          elegidoId={elegido?.punto.id ?? ''}
+          ruta={ruta}
+          onElegir={setElegidoId}
+          onTeselasFallaron={() => setSinTeselas(true)}
+        />
+      </div>
     </PageLayout>
   );
 }

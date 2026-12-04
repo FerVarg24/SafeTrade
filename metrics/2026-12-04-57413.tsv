@@ -3,6 +3,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796353586	start	-	1	-	5000	-	cursor
 1796353586	design	-	-	-	-	-	cursor
 1796353586	clock	-	0	-	0	-	cursor
@@ -78,3 +79,6 @@
 1796355046	design	-	-	-	-	fer-1	claude-code
 1796355046	design	-	-	-	-	fer-1	claude-code
 1796355046	design	-	-	-	-	fer-1	claude-code
+1796355217	bb	-	0	-	2000	fer-1	claude-code
+1796355217	design	-	-	-	-	fer-1	claude-code
+1796355217	design	-	-	-	-	fer-1	claude-code

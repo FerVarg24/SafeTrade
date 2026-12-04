@@ -6,3 +6,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796353980 | ST-001 | app files mínimos sin estilo; agentRules off | Why: design-lint en smoke; AGENTS.md es del kit
 - 1796354016 | ST-001 | --no-ui: placeholder | Why: ST-003 es dueña del diseño
 - 1796354114 | ST-002 | montos en centavos; ahora inyectable; Usuario+ubicacion/alcaldia | Why: redondeo exacto, tests deterministas, puntosSugeridos necesita orígenes
+- 1796354321 | ST-002 | smoke-project queda en ST-001 | Why: fuera de Paths

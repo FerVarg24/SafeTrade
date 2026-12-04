@@ -12,3 +12,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796356047 | ST-003 | R1-v2, botón turquesa (Fer) | Why: elección de Fer viendo capturas
 - 1796356550 | ST-015 | follow-up of ST-001 by fer-2: e2e no hidrata: Next 16 bloquea /_next dev desde 127.0.0.1; añadir allowedDevOrigins ['127.0.0.1'] en next.config.ts (o baseURL localhost en playwright.config.ts) | Why: same Paths, no scope change
 - 1796356564 | ST-016 | follow-up of ST-001 by fer-1: next.config.ts allowedDevOrigins ['127.0.0.1']: Next 16 blocks /_next dev resources from 127.0.0.1, so pages never hydrate under Playwright | Why: same Paths, no scope change
+- 1796356605 | ST-005 | spec entra por localhost; followup ST-016 para allowedDevOrigins | Why: Next 16 dev bloquea /_next desde 127.0.0.1 y no hidrata

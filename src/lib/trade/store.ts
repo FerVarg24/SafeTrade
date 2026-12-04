@@ -1,7 +1,7 @@
 'use client';
 // Único archivo del contrato que toca el navegador: estado de la demo en localStorage,
 // sincronizado entre pestañas con el evento `storage`.
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 import { PUNTOS_SEGUROS, TRATO_DEMO, USUARIOS } from './seed';
 import type { Rol, Trato, Usuario } from './types';
 
@@ -118,18 +118,32 @@ export function puntoPorId(id: string | undefined) {
   return PUNTOS_SEGUROS.find((p) => p.id === id);
 }
 
+const esRol = (v: string | null): v is Rol => v === 'vendedor' || v === 'comprador';
+
+/** `?como=` manda; si no viene, el rol que esta pestaña recordó. Solo lee: no escribe nada. */
+function leerActor(): Rol | null {
+  try {
+    const pedido = new URLSearchParams(window.location.search).get('como');
+    if (esRol(pedido)) return pedido;
+    const guardado = sessionStorage.getItem(CLAVE_ACTOR);
+    return esRol(guardado) ? guardado : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Al montar, recuerda en sessionStorage el `?como=` de la URL para las páginas siguientes de esta pestaña. */
+function recordarActor(): () => void {
+  try {
+    const pedido = new URLSearchParams(window.location.search).get('como');
+    if (esRol(pedido)) sessionStorage.setItem(CLAVE_ACTOR, pedido);
+  } catch {
+    // Sin sessionStorage (modo privado estricto): el rol se toma solo de la URL.
+  }
+  return () => {};
+}
+
 /** Rol con el que actúa esta pestaña: `?como=vendedor|comprador`, recordado en sessionStorage. */
 export function useActor(): Rol | null {
-  const [rol, setRol] = useState<Rol | null>(null);
-  useEffect(() => {
-    try {
-      const pedido = new URLSearchParams(window.location.search).get('como');
-      if (pedido === 'vendedor' || pedido === 'comprador') sessionStorage.setItem(CLAVE_ACTOR, pedido);
-      const guardado = sessionStorage.getItem(CLAVE_ACTOR);
-      setRol(guardado === 'vendedor' || guardado === 'comprador' ? guardado : null);
-    } catch {
-      setRol(null);
-    }
-  }, []);
-  return rol;
+  return useSyncExternalStore(recordarActor, leerActor, () => null);
 }

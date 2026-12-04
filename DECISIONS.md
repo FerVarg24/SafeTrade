@@ -14,3 +14,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796356564 | ST-016 | follow-up of ST-001 by fer-1: next.config.ts allowedDevOrigins ['127.0.0.1']: Next 16 blocks /_next dev resources from 127.0.0.1, so pages never hydrate under Playwright | Why: same Paths, no scope change
 - 1796356605 | ST-005 | spec entra por localhost; followup ST-016 para allowedDevOrigins | Why: Next 16 dev bloquea /_next desde 127.0.0.1 y no hidrata
 - 1796356643 | ST-017 | follow-up of ST-002 by fer-2: lint rojo: store.ts useActor hace setState en useEffect (react-hooks/set-state-in-effect); reescribir con useSyncExternalStore leyendo ?como y sessionStorage | Why: same Paths, no scope change
+- 1796356703 | ST-004 | /t/[id] aplica verificar() cuando ambos verificados (contrato msg #18 a ST-005) | Why: una sola entrada decide el paso del trato

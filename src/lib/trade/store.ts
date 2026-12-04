@@ -25,23 +25,19 @@ const oyentes = new Set<() => void>();
 // getSnapshot debe devolver la misma referencia mientras el texto guardado no cambie.
 let cache: { crudo: string | null; estado: EstadoDemo } = { crudo: null, estado: SERVIDOR };
 
+// También es el getSnapshot de React: nunca escribe.
 function leer(): EstadoDemo {
-  let crudo: string | null = null;
+  let crudo: string | null;
   try {
     crudo = localStorage.getItem(CLAVE);
   } catch {
     return cache.estado;
   }
-  if (crudo === null) {
-    escribir(semilla());
-    return cache.estado;
-  }
-  if (crudo !== cache.crudo) {
-    try {
-      cache = { crudo, estado: JSON.parse(crudo) as EstadoDemo };
-    } catch {
-      escribir(semilla());
-    }
+  if (crudo === null || crudo === cache.crudo) return cache.estado;
+  try {
+    cache = { crudo, estado: JSON.parse(crudo) as EstadoDemo };
+  } catch {
+    // JSON dañado: se conserva el último estado bueno.
   }
   return cache.estado;
 }
@@ -59,6 +55,12 @@ function escribir(estado: EstadoDemo): void {
 }
 
 function suscribir(f: () => void): () => void {
+  // La siembra va aquí (cliente, después de montar) y no en leer().
+  try {
+    if (localStorage.getItem(CLAVE) === null) escribir(semilla());
+  } catch {
+    // Sin almacenamiento: queda la semilla en memoria.
+  }
   oyentes.add(f);
   const alCambiar = (e: StorageEvent) => {
     if (e.key === CLAVE || e.key === null) f();

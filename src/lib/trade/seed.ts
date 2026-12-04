@@ -1,6 +1,7 @@
 // Datos de la demo. Personas y CURP son ficticias.
 // Coordenadas y nombres de los puntos: OpenStreetMap (Nominatim), consultados el 2026-12-03.
-// Los horarios de Metro son los del STC; los de plazas y módulos son referenciales (sin verificar).
+// Sin verificar: horarios de plazas y módulos (referenciales) y que cada estación sea elevada o en superficie
+// (OSM da coordenadas y dirección, no ese dato).
 // La cobertura C5 se simula (IDEA.md §7).
 import type { PuntoSeguro, Trato, Usuario } from './types';
 

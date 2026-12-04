@@ -11,17 +11,17 @@ import {
   Stat,
   Surface,
   TradeLayout,
-  TradeStatusChip,
   VerifiedBadge,
 } from '@/components/ui';
-import { PUNTOS_SEGUROS } from '@/lib/trade/seed';
+import { puntosSugeridos } from '@/lib/trade/routing';
 import { DANIELA, GAEL, resumen } from '../muestra';
 
 export const metadata: Metadata = { title: 'Custodia · Design lock · SafeTrade CDMX' };
 
-const punto = PUNTOS_SEGUROS.find((p) => p.id === 'metro-culhuacan') ?? PUNTOS_SEGUROS[0];
 
 export default function TicketLocked() {
+  // El mismo punto que elige la pantalla del mapa.
+  const punto = puntosSugeridos(GAEL.ubicacion, DANIELA.ubicacion, 1).puntos[0].punto;
   return (
     <TradeLayout resumen={resumen('custodia')} pasos={PASOS_TRATO('ST-20481')} actual={3}>
       <PageLayout
@@ -30,12 +30,9 @@ export default function TicketLocked() {
           <PageHeader
             title="Pago Retenido en Custodia"
             meta={
-              <>
-                <Chip size="sm">
-                  <span className="tabular">ST-20481</span>
-                </Chip>
-                <TradeStatusChip estado="custodia" size="sm" />
-              </>
+              <Chip size="sm">
+                <span className="tabular">ST-20481</span>
+              </Chip>
             }
           />
         }
@@ -61,10 +58,10 @@ export default function TicketLocked() {
             <span className="text-sm text-text-2">Monto en custodia · el precio acordado, sin cargos adicionales</span>
             <MoneyAmount value={1200} size="lg" />
           </div>
-          <div className="flex items-start gap-3 rounded-sm bg-ok p-4 text-ok-ink">
+          <p className="flex items-start gap-2 font-semibold text-ok">
             <LockKey weight="fill" aria-hidden="true" className="mt-1 size-5 shrink-0" />
-            <p className="font-semibold">Fondos asegurados: retenidos en custodia por la pasarela</p>
-          </div>
+            Fondos asegurados: retenidos en custodia por la pasarela
+          </p>
           <dl className="grid gap-6 sm:grid-cols-2">
             <Stat label="Punto de encuentro" value={punto.nombre} hint={punto.direccion} size="sm" />
             <Stat label="Vendedor" value={GAEL.nombre} hint="Recibe el pago al confirmar la entrega" size="sm" />

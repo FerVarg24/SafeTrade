@@ -28,7 +28,7 @@
 | `--text` / `--text-2` | `#eef2f7` / `#b4bfcd` | body / secondary |
 | `--accent` | `#46cfc4` | the primary action of each screen (one per screen) and the brand moment: the route and chosen safe point on the map, the lock in the logo. Nothing else. |
 | `--accent-ink` | `#062a27` | text on the accent (contrast ≥ 4.5:1, `design-lint` checks it) |
-| `--ok` / `--warn` / `--bad` | `#7ad9a6` / `#f2c063` / `#f2877b` | data states only: "Fondos asegurados", "Identidad Verificada", a done step · waiting · rejected or returned |
+| `--ok` / `--warn` / `--bad` | `#7ad9a6` / `#f2c063` / `#f2877b` | data states only: "Fondos asegurados", "Identidad Verificada", a done step · waiting · rejected or returned. One filled state color per screen (the trade status chip); the rest are text or outline in the state color, never a filled banner inside a Surface |
 | `--ok-ink` / `--warn-ink` / `--bad-ink` | `#0a111f` / `#0a111f` / `#0a111f` | text on each state color (≥ 4.5:1) |
 Brand and secondary: `--brand` `#0d4a92` (cobalt: the logo pin, people on the map, secondary buttons, the "Match" chips) with `--brand-ink` `#ffffff` and `--brand-line` `#8db6ea`. Paper: `--paper` `#f2ede2` with `--paper-ink` `#0d4a92`, only for objects the user hands over (the QR ticket, the receipt, the price tag on the landing).
 Disabled: a muted fill `--disabled` `#2e3a4d` with `--disabled-ink` `#aeb8c6`, never the accent at low opacity.

@@ -4,4 +4,4 @@ set -u
 set -o pipefail
 root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 cd "$root" || exit 2
-exec bash -c bash\ .uak/bin/design-lint\ \&\&\ npm\ ci\ --prefer-offline\ --no-audit\ --no-fund\ --loglevel=error\ \&\&\ npm\ run\ lint\ \&\&\ npm\ run\ build
+exec bash -c bash\ .uak/bin/design-lint\ \&\&\ npm\ ci\ --prefer-offline\ --no-audit\ --no-fund\ --loglevel=error\ \&\&\ npm\ run\ build

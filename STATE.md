@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796356045
+Updated: 1796356047
 AVAILABLE: ST-004 ST-005 ST-006 ST-007 ST-008 ST-009 ST-010 ST-011 ST-012 ST-013 ST-014 
 CLAIMED: -
 BLOCKED: -
@@ -10,15 +10,15 @@ INTEGRATED: ST-001 ST-002
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
-ST-003 | REVIEW | fer-1 | until 1796370432
+ST-003 | REVIEW | fer-1 | until 1796370447
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796354016 | ST-001 | --no-ui: placeholder | Why: ST-003 es dueña del diseño
 - 1796354114 | ST-002 | montos en centavos; ahora inyectable; Usuario+ubicacion/alcaldia | Why: redondeo exacto, tests deterministas, puntosSugeridos necesita orígenes
 - 1796354321 | ST-002 | smoke-project queda en ST-001 | Why: fuera de Paths
 - 1796354806 | deadline decision/ST-001-1796353880/1796354780 | BLOCKED_OTHER_TASK | Option: layout.tsx, page.tsx y globals.css quedan mínimos sin estilo (sin Geist ni paleta zinc
 - 1796355839 | ST-003 | accent turquesa solo acción principal + ruta del mapa; Fondos asegurados = ok; landing en public/design-lock/landing | Why: criterio de la tarea > variante
+- 1796356047 | ST-003 | R1-v2, botón turquesa (Fer) | Why: elección de Fer viendo capturas
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

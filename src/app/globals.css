@@ -1,1 +1,151 @@
 @import "tailwindcss";
+
+/* SafeTrade CDMX · tokens del design lock (DESIGN.md). Cambiarlos es una decisión humana. */
+:root {
+  --bg: #0a111f;
+  --surface: #121c2e;
+  --surface-2: #1a2639;
+  --line: #2e3a4d;
+  --line-strong: #4a5870;
+  --text: #eef2f7;
+  --text-2: #b4bfcd;
+  --accent: #46cfc4;
+  --accent-ink: #062a27;
+  --accent-hover: #6fdcd3;
+  --brand: #0d4a92;
+  --brand-ink: #ffffff;
+  --brand-line: #8db6ea;
+  --paper: #f2ede2;
+  --paper-ink: #0d4a92;
+  --ok: #7ad9a6;
+  --ok-ink: #0a111f;
+  --warn: #f2c063;
+  --warn-ink: #0a111f;
+  --bad: #f2877b;
+  --bad-ink: #0a111f;
+  --disabled: #2e3a4d;
+  --disabled-ink: #aeb8c6;
+  --focus: #46cfc4;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-hover: var(--accent-hover);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-line: var(--brand-line);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-ok: var(--ok);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad: var(--bad);
+  --color-bad-ink: var(--bad-ink);
+  --color-disabled: var(--disabled);
+  --color-disabled-ink: var(--disabled-ink);
+
+  --font-mono: var(--font-dm-mono), ui-monospace, Menlo, monospace;
+  --font-sans: var(--font-commissioner), system-ui, sans-serif;
+
+  /* Escala tipográfica: 12 / 14 / 16 / 20 / 28 / 44 */
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.1;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.2;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.4;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --container-panel: 22.5rem;
+  --container-list: 21rem;
+  --container-content: 75rem;
+  --container-form: 32rem;
+
+  --spacing-header: 4rem;
+  --spacing-bottombar: 4.5rem;
+  --spacing-map: 32rem;
+  --spacing-qr: 12rem;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cifras de dinero y IDs: siempre tabulares. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Mapa: teselas de OpenStreetMap llevadas a modo oscuro sin cambiar el proveedor. */
+.st-tiles {
+  filter: invert(1) hue-rotate(180deg) saturate(0.35) brightness(0.85) contrast(0.9);
+}
+
+.leaflet-container {
+  background: var(--surface);
+  font-family: var(--font-sans);
+}
+
+.leaflet-control-attribution {
+  background: var(--bg) !important;
+  color: var(--text-2) !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--text) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.leaflet-tooltip {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.leaflet-tooltip-top::before {
+  border-top-color: var(--line-strong);
+}
+
+.leaflet-bar a {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--line);
+}

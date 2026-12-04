@@ -1,0 +1,44 @@
+{
+  "id": "R1-v2",
+  "round": "R1",
+  "variant": 2,
+  "seed": 45404,
+  "screen": "landing",
+  "genes": {
+    "type": "mono-led",
+    "scale": "restrained",
+    "color": "light paper",
+    "layout": "scroll story",
+    "components": "solid blocks",
+    "imagery": "3D cut-out",
+    "motion": "entrance",
+    "voice": "numbers first",
+    "stage": "real video with a live overlay"
+  },
+  "recipe": "landing-story",
+  "why": {
+    "type": "spread",
+    "scale": "spread",
+    "color": "spread · project colors #0D4A92 #10807A",
+    "layout": "prior 0.62",
+    "components": "spread",
+    "imagery": "prior 0.71 · no material for it",
+    "motion": "prior 0.77",
+    "voice": "spread",
+    "stage": "spread"
+  },
+  "ground": "light",
+  "creativity": 3,
+  "composition": "stage left, copy right",
+  "motif": {
+    "family": "everyday object",
+    "text": "the hang tag of a hoodie (\"Sudadera $1,200\") drawn large, the everyday object two strangers haggle over, hung over a map of the safe point where the trade closes."
+  },
+  "fonts": {
+    "display": "DM Mono",
+    "display_weights": "500",
+    "body": "Commissioner",
+    "body_weights": "400;600",
+    "url": "https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Commissioner:wght@400;600&display=swap"
+  }
+}

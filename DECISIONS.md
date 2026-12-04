@@ -10,3 +10,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796354806 | deadline decision/ST-001-1796353880/1796354780 | BLOCKED_OTHER_TASK | Option: layout.tsx, page.tsx y globals.css quedan mínimos sin estilo (sin Geist ni paleta zinc) en vez del default de create-next-app; Why: El default falla design-lint y la aceptación exige smoke en 0; ST-003 los reescribe; no money, accounts, publishing or scope expansion.
 - 1796355839 | ST-003 | accent turquesa solo acción principal + ruta del mapa; Fondos asegurados = ok; landing en public/design-lock/landing | Why: criterio de la tarea > variante
 - 1796356047 | ST-003 | R1-v2, botón turquesa (Fer) | Why: elección de Fer viendo capturas
+- 1796356550 | ST-015 | follow-up of ST-001 by fer-2: e2e no hidrata: Next 16 bloquea /_next dev desde 127.0.0.1; añadir allowedDevOrigins ['127.0.0.1'] en next.config.ts (o baseURL localhost en playwright.config.ts) | Why: same Paths, no scope change

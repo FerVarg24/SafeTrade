@@ -21,3 +21,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796357523 | ST-016 | fix de tipos de ST-005 dentro de ST-016 (autorizó Fer) | Why: build roto en main
 - 1796358139 | deadline decision/ST-004-1796356885/1796357785 | REVERSIBLE_AND_LOG | Option: la captura real del ticket va en la 2a seccion del inicio; el hero conserva la firma fija (etiqueta Sudadera sobre el mapa); Why: design-critic marco P1 al reemplazar la firma de DESIGN.md por la captura; no money, accounts, publishing or scope expansion.
 - 1796358549 | ST-007 | ruta solo al pulsar Iniciar ruta segura; cada pestaña sigue al paso del trato vía storage | Why: criterio literal de la aceptación; el cambio de estado sincroniza las dos pestañas
+- 1796359323 | ST-009 | token FNV-1a por periodo de 30 s, sin servidor | Why: determinista y comprobable con page.clock

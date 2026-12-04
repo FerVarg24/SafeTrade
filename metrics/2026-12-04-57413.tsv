@@ -5,6 +5,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796353586	start	-	1	-	5000	-	cursor
 1796353586	design	-	-	-	-	-	cursor
 1796353586	clock	-	0	-	0	-	cursor
@@ -90,3 +91,54 @@
 1796355787	lint	-	0	-	2000	fer-1	claude-code
 1796355832	msg	-	0	-	2000	fer-1	claude-code
 1796355839	checkpoint	ST-003	0	-	2000	fer-1	claude-code
+1796355867	wait	ST-003	4	-	540000	fer-2	claude-code
+1796355918	next	-	0	-	1000	fer-2	claude-code
+1796355999	decision	ST-003	0	-	2000	fer-1	claude-code
+1796356005	inbox	-	0	-	1000	fer-1	claude-code
+1796356018	inbox	-	0	-	3000	fer-1	claude-code
+1796356021	lint	-	0	-	2000	fer-1	claude-code
+1796356032	done	ST-003	0	-	5000	fer-1	claude-code
+1796356045	msg	-	0	-	2000	fer-1	claude-code
+1796356047	checkpoint	ST-003	0	-	2000	fer-1	claude-code
+1796356097	inbox	-	0	-	0	fer-2	claude-code
+1796356097	next	-	0	-	2000	fer-2	claude-code
+1796356099	status	-	0	-	1000	fer-2	claude-code
+1796356104	review	ST-003	0	-	3000	fer-2	claude-code
+1796356116	status	ST-003	0	-	0	fer-2	claude-code
+1796356127	lint	-	0	-	2000	-	claude-code
+1796356164	review	ST-003	0	-	4000	fer-2	claude-code
+1796356168	inbox	-	0	-	3000	fer-2	claude-code
+1796356249	status	ST-003	0	-	1000	fer-2	claude-code
+1796356900
+1796356255	next	-	1	-	0	fer-1	claude-code
+1796356254	status	ST-004	0	-	2000	fer-2	claude-code
+1796356258	claim	ST-004	0	-	2000	fer-2	claude-code
+1796356260	status	-	0	-	1000	fer-1	claude-code
+1796356260	inbox	-	0	-	2000	fer-2	claude-code
+1796356274	merge	ST-003	0	-	20000	fer-1	claude-code
+1796356309	recall	ST-004	0	-	1000	fer-2	claude-code
+1796356317	integrate	ST-003	0	-	4000	fer-1	claude-code
+1796356322	next	-	0	-	2000	fer-1	claude-code
+1796356333	claim	ST-005	0	-	2000	fer-1	claude-code
+1796356335	inbox	-	0	-	1000	fer-1	claude-code
+1796356900	red	ST-004	0	-	36000	fer-2	claude-code
+1796356900	red	ST-005	0	-	66000	fer-1	claude-code
+1796356550	followup	ST-001	0	-	2000	fer-2	claude-code
+1796356551	status	-	0	-	2000	fer-1	claude-code
+1796356552	msg	-	0	-	3000	fer-2	claude-code
+1796356555	learn	-	0	-	2000	fer-2	claude-code
+1796356564	followup	ST-001	0	-	3000	fer-1	claude-code
+1796356567	learn	-	0	-	2000	fer-1	claude-code
+1796356575	msg	-	0	-	2000	fer-2	claude-code
+1796356605	checkpoint	ST-005	0	-	3000	fer-1	claude-code
+1796356643	followup	ST-002	0	-	2000	fer-2	claude-code
+1796356703	checkpoint	ST-004	0	-	3000	fer-2	claude-code
+1796356812	inbox	-	0	-	1000	fer-1	claude-code
+1796356816	inbox	-	0	-	1000	fer-1	claude-code
+1796356819	inbox	-	0	-	1000	fer-1	claude-code
+1796356832	msg	-	0	-	3000	fer-1	claude-code
+1796356835	inbox	-	0	-	3000	fer-1	claude-code
+1796356853	done	ST-005	0	-	5000	fer-1	claude-code
+1796356858	checkpoint	ST-005	0	-	3000	fer-1	claude-code
+1796356900	decision	-	2	invalid-id	0	fer-2	claude-code
+1796356885	decision	ST-004	0	-	2000	fer-2	claude-code

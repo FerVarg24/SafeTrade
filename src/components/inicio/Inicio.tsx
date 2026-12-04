@@ -1,5 +1,8 @@
 import { ButtonLink } from '@/components/ui';
+import { calcularComprobante, formatoMXN } from '@/lib/trade/fees';
+import { TRATO_DEMO } from '@/lib/trade/seed';
 import { CapturaTicket } from './CapturaTicket';
+import { EscenaMapa } from './EscenaMapa';
 import { FUENTE_SSC, PASOS, PERSONAS } from './datos';
 
 function Fuente() {
@@ -15,10 +18,12 @@ function Fuente() {
 
 /** Inicio (RF1): receta landing-story con el kit, a partir de public/design-lock/landing/. */
 export function Inicio() {
+  const neto = formatoMXN(calcularComprobante(TRATO_DEMO, 'comision', '').neto).replace(' MXN', '');
   return (
     <div className="mx-auto flex w-full max-w-content flex-col gap-16 px-4 py-8 md:px-8 md:py-12">
-      <section aria-labelledby="titulo-inicio" className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
-        <div className="flex flex-col gap-6">
+      <section aria-labelledby="titulo-inicio" className="grid items-stretch gap-8 lg:grid-cols-[7fr_6fr] lg:gap-12">
+        <EscenaMapa />
+        <div className="flex flex-col justify-center gap-6">
           <p className="text-sm text-text-2">Para ventas por Marketplace, Instagram y WhatsApp en la CDMX</p>
           <h1 id="titulo-inicio" className="font-mono text-title font-medium tracking-tight md:text-display">
             Cerca de 9 mil reportes digitales en 2026. Tu venta no será uno.
@@ -34,6 +39,18 @@ export function Inicio() {
             </ButtonLink>
           </div>
           <Fuente />
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-custodia" className="grid items-center gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
+        <div className="flex flex-col gap-3">
+          <h2 id="titulo-custodia" className="font-mono text-title font-medium tracking-tight">
+            Fondos asegurados en las dos pantallas
+          </h2>
+          <p className="text-text-2">
+            Daniela paga y el dinero queda retenido por la pasarela. En el punto, uno muestra el QR y el otro confirma:
+            Gael cobra {neto} y Daniela recibe la sudadera.
+          </p>
         </div>
         <CapturaTicket />
       </section>

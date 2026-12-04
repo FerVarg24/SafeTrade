@@ -60,6 +60,11 @@ export function EntradaTrato() {
           />
         }
       >
+        <Surface size="sm" className="flex flex-col gap-1 text-sm">
+          <span className="text-text-2">Un enlace de trato seguro se ve así:</span>
+          <span className="tabular break-all font-mono">safetrade…/t/ST-20481?como=comprador</span>
+          <span className="text-text-2">ST- y cinco números. El que abriste ({id}) no existe en este navegador.</span>
+        </Surface>
         <ButtonLink href="/" className="self-start">
           Volver al inicio
         </ButtonLink>

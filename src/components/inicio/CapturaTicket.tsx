@@ -1,15 +1,15 @@
 import Image from 'next/image';
 
-// Recorte de la captura real de /design-lock/ticket (1280×720): título, monto en custodia y QR, sin el botón
-// turquesa de la pantalla (un solo turquesa por pantalla: el del inicio).
-const RECORTE = { x: 392, y: 120, ancho: 856, alto: 470 };
+// Recorte de la captura real de /design-lock/ticket (1280×720): monto en custodia y QR, sin título ni el botón
+// turquesa de esa pantalla (un solo turquesa por pantalla).
+const RECORTE = { x: 392, y: 195, ancho: 856, alto: 389 };
 
-/** Hero del inicio: la captura real del pago en custodia. */
+/** La captura real del pago en custodia, sin marco propio (la captura ya trae su Surface). */
 export function CapturaTicket() {
   return (
     <figure className="flex flex-col gap-3">
       <div
-        className="relative w-full overflow-hidden rounded-md border border-line"
+        className="relative w-full overflow-hidden rounded-md"
         style={{ aspectRatio: `${RECORTE.ancho} / ${RECORTE.alto}` }}
       >
         <Image
@@ -27,7 +27,7 @@ export function CapturaTicket() {
         />
       </div>
       <figcaption className="text-sm text-text-2">
-        Así ve Daniela su pago en la demo: retenido en custodia hasta que confirma la entrega.
+        Captura de la demo: así ven Gael y Daniela el pago, retenido hasta confirmar la entrega.
       </figcaption>
     </figure>
   );

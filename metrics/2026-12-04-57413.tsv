@@ -11,6 +11,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796353586	start	-	1	-	5000	-	cursor
 1796353586	design	-	-	-	-	-	cursor
 1796353586	clock	-	0	-	0	-	cursor
@@ -241,3 +242,32 @@
 1796359398	learn	-	2	error	1000	fer-1	claude-code
 1796359413	learn	-	0	-	2000	fer-1	claude-code
 1796359420	done	ST-008	0	-	6000	fer-1	claude-code
+1796403986	inbox	-	0	-	2000	fer-1	claude-code
+1796403991	inbox	-	0	-	2000	fer-2	claude-code
+1796403988	status	-	0	-	8000	fer-1	claude-code
+1796403992	status	-	0	-	6000	fer-2	claude-code
+1796404002	review	ST-009	0	-	6000	fer-1	claude-code
+1796404010	review	ST-008	0	-	13000	fer-2	claude-code
+1796404060	review	ST-009	0	-	10000	fer-1	claude-code
+1796404070	inbox	-	0	-	31000	fer-1	claude-code
+1796404102	review	ST-008	0	-	59000	fer-2	claude-code
+1796404121	inbox	-	0	-	33000	fer-2	claude-code
+1796404234	status	-	0	-	20000	fer-1	claude-code
+1796404235	status	ST-009	0	-	35000	fer-2	claude-code
+1796404254	inbox	-	0	-	32000	fer-1	claude-code
+1796404294	heartbeat	ST-008	0	-	33000	fer-1	claude-code
+1796404329	done	ST-009	0	-	85000	fer-2	claude-code
+1796404359	next	-	0	-	6000	fer-2	claude-code
+1796404373	status	ST-010	0	-	3000	fer-2	claude-code
+1796404377	claim	ST-010	0	-	7000	fer-2	claude-code
+1796404384	inbox	-	0	-	5000	fer-2	claude-code
+1796404367	merge	ST-008	0	-	70000	fer-1	claude-code
+1796404406	integrate	ST-008	0	-	12000	fer-1	claude-code
+1796404420	next	-	0	-	14000	fer-1	claude-code
+1796404445	claim	ST-011	0	-	14000	fer-1	claude-code
+1796404459	inbox	-	0	-	4000	fer-1	claude-code
+1796404539	inbox	-	0	-	4000	fer-2	claude-code
+1796404593
+1796404558	done	ST-010	1	-	11000	fer-2	claude-code
+1796404570	checkpoint	ST-010	0	-	6000	fer-2	claude-code
+1796404574	done	ST-011	0	-	12000	fer-1	claude-code

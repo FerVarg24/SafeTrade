@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 38" role="img" aria-label="SafeTrade CDMX">
+  <path d="M16 36C16 36 3 22.5 3 14.5a13 13 0 0 1 26 0C29 22.5 16 36 16 36Z" fill="#0D4A92"/>
+  <path d="M11.5 15v-2.2a4.5 4.5 0 0 1 9 0V15" fill="none" stroke="#46CFC4" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M10.5 15h11a1.5 1.5 0 0 1 1.5 1.5v4a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-4a1.5 1.5 0 0 1 1.5-1.5Z" fill="#46CFC4"/>
+</svg>

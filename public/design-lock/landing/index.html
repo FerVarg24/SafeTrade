@@ -1,0 +1,301 @@
+<!-- motif: the hang tag of a hoodie ("Sudadera $1,200") drawn large, the everyday object two strangers haggle over, hung over a map of the safe point where the trade closes. -->
+<!-- subject world: sudadera estampada con etiqueta de $1,200; punto de encuentro vigilado (Tláhuac a Coyoacán); enlace de trato en WhatsApp; QR de 30 s; comprobante $1,200 - $88.80 = $1,111.20; "Salvo Buen Cobro". Used as visuals: the hang tag, the map, the QR countdown, the receipt math. -->
+<!-- honest stage: there is no product capture or real video yet (imagery gene "3D cut-out" and stage "real video" cannot be met with real material). The stage is a built SVG map of CDMX with a live overlay of the trade status, a looping stand-by. Ground: the genome says light paper, but IDEA.md §0 keeps a dark base for street-sun contrast; paper tone is carried by the tag and receipt blocks. No gradients, glows or blur. -->
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafeTrade CDMX · Crear trato seguro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Commissioner:wght@400;600&display=swap">
+<style>
+:root{
+  --ink:#0A111F; --surface:#121C2E; --text:#EEF2F7;
+  --cobalt:#0D4A92; --teal:#10807A; --teal-lt:#46CFC4;
+  --line:rgba(238,242,247,.16); --muted:rgba(238,242,247,.74);
+  --mono:"DM Mono",ui-monospace,Menlo,monospace; --sans:"Commissioner",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;background:var(--ink);color:var(--text);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:var(--mono);font-weight:500}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 17px var(--mono);letter-spacing:.02em}
+.brand svg{width:28px;height:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;background:var(--cobalt);color:#fff;font:600 16px var(--sans);text-decoration:none;border:1px solid #3D7BC8;border-radius:4px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--teal-lt);outline-offset:3px}
+.btn.sm{height:40px;padding:0 18px;font-size:15px}
+.btn.ghost{background:transparent;border-color:var(--line)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.12fr .88fr;min-height:calc(100vh - 64px);min-height:max(600px,calc(100vh - 64px))}
+.stage{position:relative;background:var(--surface);border-right:1px solid var(--line);overflow:hidden;min-height:560px}
+.stage svg.map{position:absolute;inset:0;width:100%;height:100%}
+.copy{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:48px 56px 48px 56px;max-width:640px}
+.num{font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal-lt)}
+h1{font:500 clamp(30px,3.5vw,46px)/1.12 var(--mono);letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--teal-lt)}
+.lead{color:var(--muted);max-width:46ch}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.src{font-size:13px;color:var(--muted)}
+.src a{text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* map elements */
+.street{fill:none;stroke:rgba(238,242,247,.16);stroke-width:1.2}
+.street.main{stroke:rgba(238,242,247,.28);stroke-width:2}
+.lbl{font:500 11px var(--mono);letter-spacing:.1em;fill:rgba(238,242,247,.74)}
+.cand{fill:var(--surface);stroke:var(--teal-lt);stroke-width:2}
+.chosen-ring{fill:none;stroke:var(--teal-lt);stroke-width:2;transform-box:fill-box;transform-origin:center}
+.route{fill:none;stroke:var(--teal-lt);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.person{fill:var(--cobalt);stroke:#8DB6EA;stroke-width:2}
+
+/* tag */
+.tag{position:absolute;right:6%;top:2%;width:min(28%,200px);transform-origin:50% 0}
+.tag svg{display:block;width:100%;height:auto}
+.tagtxt{font-family:var(--mono);font-weight:500}
+
+/* status overlay */
+.status{position:absolute;left:24px;right:24px;bottom:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--ink);border:1px solid var(--line);padding:12px 16px;border-radius:4px}
+.card small{display:block;font:500 12px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.st{position:relative;display:block;height:26px;margin-top:4px;font:500 16px/26px var(--mono)}
+.st span{position:absolute;left:0;top:0;opacity:0;white-space:nowrap}
+.st span:last-child{opacity:1;color:var(--teal-lt)}
+.live{position:absolute;left:24px;top:20px;font:500 12px var(--mono);letter-spacing:.1em;color:var(--muted);display:flex;gap:8px;align-items:center}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--teal-lt)}
+.maplbl{position:absolute;right:24px;top:44px;font-size:12px;color:var(--muted);text-align:right}
+
+@media (prefers-reduced-motion:no-preference){
+  .st span{animation:sw 12s infinite}
+  .st span:nth-child(1){animation-name:s1}
+  .st span:nth-child(2){animation-name:s2}
+  .st span:nth-child(3){animation-name:s3}
+  @keyframes s1{0%,2%{opacity:0}5%,30%{opacity:1}34%,100%{opacity:0}}
+  @keyframes s2{0%,34%{opacity:0}38%,56%{opacity:1}60%,100%{opacity:0}}
+  @keyframes s3{0%,60%{opacity:0}64%,94%{opacity:1}98%,100%{opacity:0}}
+  .route{animation:draw 12s infinite}
+  .route.b{animation-name:drawb}
+  @keyframes draw{0%,32%{stroke-dashoffset:1}48%,94%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:1}}
+  @keyframes drawb{0%,36%{stroke-dashoffset:1}52%,94%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:1}}
+  .cand{animation:cand 12s infinite}
+  .cand.c2{animation-delay:.3s}
+  @keyframes cand{0%,10%{opacity:0;transform:scale(.4)}16%,90%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(.4)}}
+  .cand,.chosen{transform-box:fill-box;transform-origin:center}
+  .chosen{animation:ch 12s infinite}
+  @keyframes ch{0%,10%{opacity:0;transform:scale(.4)}16%,54%{opacity:1;transform:scale(1)}58%{transform:scale(1.35)}62%,90%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(.4)}}
+  .chosen-ring{animation:ring 12s infinite}
+  @keyframes ring{0%,56%{opacity:0;transform:scale(1)}58%{opacity:1;transform:scale(1)}72%{opacity:0;transform:scale(3.2)}100%{opacity:0}}
+  .tag{animation:swing 12s ease-in-out infinite}
+  @keyframes swing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+  .hero .copy>*{animation:up .7s both}
+  .hero .copy>*:nth-child(2){animation-delay:.08s}.hero .copy>*:nth-child(3){animation-delay:.16s}
+  .hero .copy>*:nth-child(4){animation-delay:.24s}.hero .copy>*:nth-child(5){animation-delay:.32s}
+  @keyframes up{from{opacity:0;transform:translateY(14px)}}
+  html.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+  html.js .rv.in{opacity:1;transform:none}
+}
+
+/* sections */
+section{padding:96px 32px;border-top:1px solid var(--line)}
+.wrap{max-width:1280px;margin:0 auto}
+h2{font:500 clamp(26px,3vw,38px)/1.15 var(--mono);letter-spacing:-.015em;max-width:24ch}
+.head{display:grid;gap:12px;margin-bottom:48px}
+
+.receipt{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}
+.paper{background:#F1ECE0;color:#10161F;padding:40px;border-radius:4px}
+.paper .num{color:#0B5E59}
+.sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;font:500 clamp(28px,4vw,52px)/1.1 var(--mono);margin:20px 0 12px}
+.sum b{font-weight:500;color:#0D4A92}
+.paper p{color:#323B47;max-width:44ch}
+.big{background:var(--surface);border:1px solid var(--line);padding:40px;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.big .n{font:500 clamp(48px,6vw,80px)/1 var(--mono);color:var(--teal-lt)}
+.big p{color:var(--muted)}
+
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px;display:grid;gap:8px;align-content:start}
+.steps .k{font:500 40px/1 var(--mono);color:var(--teal-lt)}
+.steps h3{font:600 18px/1.3 var(--sans)}
+.steps p{color:var(--muted);font-size:16px}
+.steps li.wow{background:var(--cobalt);border-color:#3D7BC8}
+.steps li.wow .k{color:#fff}.steps li.wow p{color:#E3EDFA}
+
+.who{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.who article{border:1px solid var(--line);border-radius:4px;padding:32px;display:grid;gap:12px;background:var(--surface)}
+.who h3{font:500 22px/1.25 var(--mono)}
+.who p{color:var(--muted)}
+.cta{text-align:left;display:grid;gap:24px;justify-items:start}
+footer{padding:32px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+@media (max-width:900px){
+  header{padding:0 16px}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .copy{padding:32px 16px;order:-1;max-width:none}
+  .stage{min-height:480px;border-right:0;border-bottom:1px solid var(--line)}
+  .status{left:12px;right:12px;bottom:12px;grid-template-columns:1fr 1fr}
+  .card{padding:10px 12px}.st{font-size:14px}
+  .tag{width:36%;right:5%}
+  section{padding:64px 16px}
+  .receipt,.who{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .paper,.big{padding:24px}
+  .btn.sm{display:none}
+  .maplbl{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 32 38">
+    <!-- location pin with a padlock in its center, continuous curves, flat two-tone -->
+    <path d="M16 36C16 36 3 22.5 3 14.5a13 13 0 0 1 26 0C29 22.5 16 36 16 36Z" fill="#0D4A92"/>
+    <path d="M11.5 15v-2.2a4.5 4.5 0 0 1 9 0V15" fill="none" stroke="#46CFC4" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M10.5 15h11a1.5 1.5 0 0 1 1.5 1.5v4a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-4a1.5 1.5 0 0 1 1.5-1.5Z" fill="#46CFC4"/>
+  </symbol>
+</svg>
+
+<header>
+  <a class="brand" href="#top" aria-label="SafeTrade CDMX"><svg><use href="#logo"/></svg>SafeTrade CDMX</a>
+  <a class="btn sm" href="#cta">Crear trato seguro</a>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="stage" role="img" aria-label="Mapa de la CDMX: entre Tláhuac y Coyoacán el mapa propone un punto vigilado, se confirma y el pago queda como Fondos asegurados en ambas pantallas.">
+    <svg class="map" viewBox="90 0 520 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g>
+        <path class="street main" d="M-20 520 C120 470 220 500 330 440 S560 380 700 330"/>
+        <path class="street main" d="M60 -20 C120 160 200 300 190 430 S250 600 290 660"/>
+        <path class="street main" d="M700 120 C560 190 520 280 540 380 S560 520 520 660"/>
+        <path class="street" d="M-20 380 C100 360 180 330 300 310 S520 250 700 230"/>
+        <path class="street" d="M-20 610 C150 580 300 590 420 560 S600 560 700 520"/>
+        <path class="street" d="M330 -20 C340 120 300 220 330 300 S380 440 360 660"/>
+        <path class="street" d="M440 -20 C450 100 470 200 430 300 S420 480 440 660"/>
+        <path class="street" d="M-20 250 C80 250 160 230 260 220 S470 170 700 40"/>
+        <path class="street" d="M600 -20 C620 120 640 220 700 260"/>
+        <path class="street" d="M-20 140 C100 120 220 100 330 60"/>
+        <path class="street" d="M240 660 C260 560 330 520 440 500 S640 440 700 440"/>
+      </g>
+      <g transform="translate(0 -80)">
+<text class="lbl" x="110" y="472">COYOACÁN</text>
+      <text class="lbl" x="470" y="528">TLÁHUAC</text>
+
+      <!-- candidate safe points -->
+      <g>
+        <circle class="cand" cx="290" cy="365" r="9"/>
+        <circle class="cand c2" cx="438" cy="372" r="9"/>
+      </g>
+      <!-- routes: pathLength=1 so the dash draws the whole line -->
+      <path class="route" pathLength="1" d="M170 440 C230 450 290 470 350 448"/>
+      <path class="route b" pathLength="1" d="M540 482 C500 490 420 480 350 448"/>
+      <!-- chosen point -->
+      <circle class="chosen-ring" cx="350" cy="448" r="14"/>
+      <g class="chosen">
+        <circle cx="350" cy="448" r="14" fill="#10807A" stroke="#46CFC4" stroke-width="2.5"/>
+        <circle cx="350" cy="448" r="4.5" fill="#EEF2F7"/>
+      </g>
+      <text class="lbl" x="318" y="486" style="fill:#46CFC4">PUNTO VIGILADO</text>
+      <!-- the two people -->
+      <circle class="person" cx="170" cy="440" r="11"/>
+      <text class="lbl" x="150" y="424">DANIELA</text>
+      <circle class="person" cx="540" cy="482" r="11"/>
+      <text class="lbl" x="522" y="466">GAEL</text>
+</g>
+    </svg>
+
+    <!-- the motif: the hang tag of the hoodie being sold -->
+    <div class="tag">
+      <svg viewBox="0 0 230 330" aria-hidden="true">
+        <path d="M115 0 C115 40 60 40 60 70" fill="none" stroke="#46CFC4" stroke-width="3" stroke-linecap="round"/>
+        <path d="M115 0 C115 40 170 40 170 70" fill="none" stroke="#46CFC4" stroke-width="3" stroke-linecap="round"/>
+        <path d="M40 90 L90 60 H140 L190 90 V300 a16 16 0 0 1-16 16 H56 a16 16 0 0 1-16-16Z" fill="#F1ECE0"/>
+        <circle cx="115" cy="86" r="13" fill="#121C2E"/>
+        <path d="M115 73a13 13 0 0 1 0 26" fill="none" stroke="#46CFC4" stroke-width="3"/>
+        <text class="tagtxt" x="115" y="150" text-anchor="middle" font-size="15" letter-spacing="2" fill="#323B47">SUDADERA</text>
+        <path d="M62 166H168" stroke="#10161F" stroke-width="1.5"/>
+        <text class="tagtxt" x="115" y="216" text-anchor="middle" font-size="40" fill="#0D4A92">$1,200</text>
+        <g transform="translate(88 244)"><use href="#logo" width="54" height="64"/></g>
+      </svg>
+    </div>
+
+    <div class="live"><i></i>EN VIVO · DEMO</div>
+    <div class="status">
+      <div class="card"><small>Gael · Tláhuac</small><span class="st"><span>Identidad verificada</span><span>Punto confirmado</span><span>Fondos asegurados</span></span></div>
+      <div class="card"><small>Daniela · Coyoacán</small><span class="st"><span>Identidad verificada</span><span>Punto confirmado</span><span>Fondos asegurados</span></span></div>
+    </div>
+  </div>
+
+  <div class="copy">
+    <span class="num">9 mil reportes · 5 meses · CDMX</span>
+    <h1>Cerca de 9 mil reportes digitales en 2026. <em>Tu venta no será uno.</em></h1>
+    <p class="lead">Retenemos el pago, verificamos a la otra persona y proponemos un punto de encuentro vigilado.</p>
+    <div class="actions">
+      <a class="btn" href="#cta">Crear trato seguro</a>
+      <a class="btn ghost" href="#como">Cómo funciona</a>
+    </div>
+    <p class="src">Policía Cibernética de la SSC, enero a mayo de 2026. <a href="https://www.ssc.cdmx.gob.mx/comunicacion/nota/COM1580-01-06-2026" rel="noopener">Fuente</a></p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="head rv"><span class="num">El dato</span><h2>El fraude es el segundo ciberdelito más frecuente en la CDMX.</h2></div>
+    <div class="receipt">
+      <div class="paper rv">
+        <span class="num">Comprobante de entrega</span>
+        <div class="sum"><span>$1,200</span><span>&minus; $88.80</span><span>=</span><b>$1,111.20</b></div>
+        <p>Al confirmar la entrega, Gael cobra y el comprobante muestra cada peso.</p>
+      </div>
+      <div class="big rv">
+        <div class="n">30 s</div>
+        <p>El QR de entrega tiene cuenta regresiva: uno lo muestra, el otro confirma.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="head rv"><span class="num">6 pasos</span><h2>De copiar un enlace a cobrar en el punto seguro.</h2></div>
+    <ol class="steps">
+      <li class="rv"><span class="k">01</span><h3>Gael crea el trato</h3><p>"Sudadera, $1,200". Copia el enlace y lo pega en WhatsApp o Instagram.</p></li>
+      <li class="rv"><span class="k">02</span><h3>Daniela valida su identidad</h3><p>Nombre, CURP, INE y prueba de vida. Recibe la insignia "Identidad Verificada".</p></li>
+      <li class="rv"><span class="k">03</span><h3>Ambos confirman el Match</h3><p>Foto y nombre verificado de la contraparte, concepto y monto.</p></li>
+      <li class="rv wow"><span class="k">04</span><h3>Eligen un punto vigilado</h3><p>El mapa propone uno entre Tláhuac y Coyoacán, con la ruta trazada.</p></li>
+      <li class="rv"><span class="k">05</span><h3>Daniela paga</h3><p>"Fondos asegurados": retenidos en custodia por la pasarela.</p></li>
+      <li class="rv"><span class="k">06</span><h3>Entrega con QR</h3><p>Uno muestra el QR, el otro confirma. Llega el comprobante.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rv"><span class="num">Para quién</span><h2>Para quien vende y para quien compra.</h2></div>
+    <div class="who">
+      <article class="rv"><h3>Gael, 20 años, vende ropa estampada desde Tláhuac</h3><p>Cobrar seguro sin que le paguen con un "Salvo Buen Cobro", y sin perder 2 horas.</p></article>
+      <article class="rv"><h3>Comprador joven, de 18 a 30 años</h3><p>Saber que el vendedor es real y que su dinero vuelve si el producto no coincide.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap cta rv">
+    <h2>Cierra la próxima venta con el pago retenido.</h2>
+    <a class="btn" href="#top">Crear trato seguro</a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">SafeTrade CDMX · Demo en construcción: el mapa del hero es una escena ilustrada, no una captura del producto.</div></footer>
+
+<script>
+(function(){
+  var d=document.documentElement;
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  d.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

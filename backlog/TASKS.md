@@ -25,3 +25,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Acceptance:**
   - next.config.ts allowedDevOrigins ['127.0.0.1']: Next 16 blocks /_next dev resources from 127.0.0.1, so pages never hydrate under Playwright
 - **Verify:** `npm run lint && npm run build && npx playwright test tests/smoke.spec.ts`
+
+## ST-017 · lint rojo: store.ts useActor hace setState en useEffect (react-hooks/set-state-in-effect); reescribir con useSyncExternalStore leyendo ?como y sessionStorage (follow-up of ST-002)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** ST-002
+- **Follow-up of:** ST-002
+- **Paths:** src/lib/trade/
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - lint rojo: store.ts useActor hace setState en useEffect (react-hooks/set-state-in-effect); reescribir con useSyncExternalStore leyendo ?como y sessionStorage
+- **Verify:** `npx --yes tsx --test src/lib/trade/*.test.ts`

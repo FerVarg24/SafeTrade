@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796356605
+Updated: 1796356643
 AVAILABLE: ST-006 ST-007 ST-008 ST-009 ST-010 ST-011 ST-012 ST-013 ST-014 ST-015 ST-016 
 CLAIMED: ST-004 ST-005 
 BLOCKED: -
@@ -15,11 +15,11 @@ ST-005 | CLAIMED | fer-1 | until 1796359305
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796355839 | ST-003 | accent turquesa solo acción principal + ruta del mapa; Fondos asegurados = ok; landing en public/design-lock/landing | Why: criterio de la tarea > variante
 - 1796356047 | ST-003 | R1-v2, botón turquesa (Fer) | Why: elección de Fer viendo capturas
 - 1796356550 | ST-015 | follow-up of ST-001 by fer-2: e2e no hidrata: Next 16 bloquea /_next dev desde 127.0.0.1; añadir allowedDevOrigins ['127.0.0.1'] en next.config.ts (o baseU
 - 1796356564 | ST-016 | follow-up of ST-001 by fer-1: next.config.ts allowedDevOrigins ['127.0.0.1']: Next 16 blocks /_next dev resources from 127.0.0.1, so pages never hydrate und
 - 1796356605 | ST-005 | spec entra por localhost; followup ST-016 para allowedDevOrigins | Why: Next 16 dev bloquea /_next desde 127.0.0.1 y no hidrata
+- 1796356643 | ST-017 | follow-up of ST-002 by fer-2: lint rojo: store.ts useActor hace setState en useEffect (react-hooks/set-state-in-effect); reescribir con useSyncExternalStore
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

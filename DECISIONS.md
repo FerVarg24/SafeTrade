@@ -7,3 +7,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796354016 | ST-001 | --no-ui: placeholder | Why: ST-003 es dueña del diseño
 - 1796354114 | ST-002 | montos en centavos; ahora inyectable; Usuario+ubicacion/alcaldia | Why: redondeo exacto, tests deterministas, puntosSugeridos necesita orígenes
 - 1796354321 | ST-002 | smoke-project queda en ST-001 | Why: fuera de Paths
+- 1796354806 | deadline decision/ST-001-1796353880/1796354780 | BLOCKED_OTHER_TASK | Option: layout.tsx, page.tsx y globals.css quedan mínimos sin estilo (sin Geist ni paleta zinc) en vez del default de create-next-app; Why: El default falla design-lint y la aceptación exige smoke en 0; ST-003 los reescribe; no money, accounts, publishing or scope expansion.

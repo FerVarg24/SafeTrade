@@ -95,7 +95,11 @@ function VerificarFlujo({ tratoId }: { tratoId?: string }) {
   const [errorFoto, setErrorFoto] = useState<string>();
   const [vida, setVida] = useState<'espera' | 'capturando' | 'lista'>('espera');
   const [revisando, setRevisando] = useState(false);
-  const siguiente = useRef<HTMLDivElement>(null);
+  // Una fila a la vez recibe el foco: div o fieldset, por eso el ref se fija con una función.
+  const siguiente = useRef<HTMLElement | null>(null);
+  const fijar = (el: HTMLElement | null) => {
+    siguiente.current = el;
+  };
   const orden: Paso[] = ['datos', 'documento', 'vida', 'listo'];
   const llego = (p: Paso) => orden.indexOf(paso) >= orden.indexOf(p);
 
@@ -136,7 +140,7 @@ function VerificarFlujo({ tratoId }: { tratoId?: string }) {
 
   if (paso === 'listo') {
     return (
-      <div ref={siguiente} tabIndex={-1} className="flex flex-col gap-6 outline-none">
+      <div ref={fijar} tabIndex={-1} className="flex flex-col gap-6 outline-none">
         <Surface size="sm" className="flex flex-wrap items-center justify-between gap-3">
           <span className="flex flex-col">
             <span className="font-semibold">{nombre.trim()}</span>
@@ -186,7 +190,7 @@ function VerificarFlujo({ tratoId }: { tratoId?: string }) {
       </form>
 
       {llego('documento') ? (
-        <fieldset ref={paso === 'documento' ? siguiente : undefined} tabIndex={-1} className="flex flex-col gap-2 outline-none">
+        <fieldset ref={paso === 'documento' ? fijar : undefined} tabIndex={-1} className="flex flex-col gap-2 outline-none">
           <legend className="mb-1 text-sm font-semibold">Identificación oficial vigente</legend>
           <label
             htmlFor="documento"
@@ -240,7 +244,7 @@ function VerificarFlujo({ tratoId }: { tratoId?: string }) {
       ) : null}
 
       {llego('vida') ? (
-        <fieldset ref={paso === 'vida' ? siguiente : undefined} tabIndex={-1} className="flex flex-col gap-2 outline-none">
+        <fieldset ref={paso === 'vida' ? fijar : undefined} tabIndex={-1} className="flex flex-col gap-2 outline-none">
           <legend className="mb-1 text-sm font-semibold">Prueba de vida</legend>
           {vida === 'capturando' ? (
             <div

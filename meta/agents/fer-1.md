@@ -1,11 +1,11 @@
 # fer-1
 Agent: fer-1
 Started: 1796353760
-Events: 2
-Events-Since-Checkpoint: 2
-Checkpoints: 0
+Events: 3
+Events-Since-Checkpoint: 0
+Checkpoints: 1
 Sessions: 2
-Last-Checkpoint: 0
+Last-Checkpoint: 1796353980
 Human: FerVarg24
 Last-Session: fer-1-1796353794
-Updated: 1796353880
+Updated: 1796353980

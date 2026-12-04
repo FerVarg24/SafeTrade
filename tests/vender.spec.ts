@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 
+// Next 16 en desarrollo bloquea sus recursos pedidos desde 127.0.0.1 y la página no se hidrata.
+// Mientras ST-016 agrega allowedDevOrigins, esta prueba entra por localhost (igual que tests/verificar.spec.ts).
+test.use({ baseURL: `http://localhost:${process.env.UAK_PORT ?? 3000}` });
+
 const ENLACE = /\/t\/(ST-\d{5})\?como=comprador$/;
 
 test("seller_creates_a_trade_and_copies_its_link", async ({ page, context, baseURL }) => {

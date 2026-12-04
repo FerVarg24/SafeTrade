@@ -14,6 +14,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796353586	start	-	1	-	5000	-	cursor
 1796353586	design	-	-	-	-	-	cursor
 1796353586	clock	-	0	-	0	-	cursor
@@ -297,3 +298,29 @@
 1796406361	next	-	0	-	3000	fer-2	claude-code
 1796406384	review	ST-012	0	-	3000	fer-2	claude-code
 1796406388	inbox	-	0	-	3000	fer-2	claude-code
+1796407382	next	-	0	-	27000	fer-2	claude-code
+1796407386	status	-	0	-	44000	fer-1	claude-code
+1796407413	status	ST-014	0	-	36000	fer-2	claude-code
+1796407450	claim	ST-014	0	-	24000	fer-2	claude-code
+1796407474	inbox	-	0	-	14000	fer-2	claude-code
+1796407487	integrate	ST-012	0	-	60000	fer-1	claude-code
+1796407494	next	-	0	-	9000	fer-1	claude-code
+1796407513	claim	ST-013	0	-	9000	fer-1	claude-code
+1796407522	inbox	-	0	-	17000	fer-1	claude-code
+1796407593	msg	-	0	-	19000	fer-2	claude-code
+1796408260
+1796407630	done	ST-014	1	-	22000	fer-2	claude-code
+1796407652	checkpoint	ST-014	0	-	21000	fer-2	claude-code
+1796407710	done	ST-013	0	-	38000	fer-1	claude-code
+1796407832	inbox	-	0	-	24000	fer-2	claude-code
+1796407846	inbox	-	0	-	38000	fer-1	claude-code
+1796407856	status	-	0	-	68000	fer-2	claude-code
+1796407883	status	-	0	-	93000	fer-1	claude-code
+1796407927	review	ST-013	0	-	55000	fer-2	claude-code
+1796408031	review	ST-014	0	-	118000	fer-1	claude-code
+1796408100	pace	-	0	-	0	-	claude-code
+1796408095	review	ST-013	0	-	78000	fer-2	claude-code
+1796408117	inbox	-	0	-	69000	fer-2	claude-code
+1796408169	status	ST-013	0	-	33000	fer-2	claude-code
+1796408204	inbox	-	0	-	51000	fer-2	claude-code
+1796408172	review	ST-014	0	-	86000	fer-1	claude-code

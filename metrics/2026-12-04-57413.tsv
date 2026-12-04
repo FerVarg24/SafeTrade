@@ -6,6 +6,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796353586	start	-	1	-	5000	-	cursor
 1796353586	design	-	-	-	-	-	cursor
 1796353586	clock	-	0	-	0	-	cursor
@@ -142,3 +143,30 @@
 1796356858	checkpoint	ST-005	0	-	3000	fer-1	claude-code
 1796356900	decision	-	2	invalid-id	0	fer-2	claude-code
 1796356885	decision	ST-004	0	-	2000	fer-2	claude-code
+1796356944	inbox	-	0	-	1000	fer-2	claude-code
+1796356955	msg	-	0	-	2000	fer-2	claude-code
+1796356957	inbox	-	0	-	3000	fer-2	claude-code
+1796357039	learn	-	0	-	2000	fer-2	claude-code
+1796357041	review	ST-005	0	-	3000	fer-2	claude-code
+1796357056	status	ST-005	0	-	0	fer-2	claude-code
+1796357097	review	ST-005	0	-	4000	fer-2	claude-code
+1796357101	inbox	-	0	-	1000	fer-2	claude-code
+1796357170	done	ST-004	0	-	6000	fer-2	claude-code
+1796357180	checkpoint	ST-004	0	-	2000	fer-2	claude-code
+1796357257	integrate	ST-005	0	-	4000	fer-1	claude-code
+1796357262	status	-	0	-	2000	fer-1	claude-code
+1796357267	review	ST-004	0	-	3000	fer-1	claude-code
+1796357270	status	ST-004	0	-	0	fer-1	claude-code
+1796357316	review	ST-004	0	-	3000	fer-1	claude-code
+1796357324	status	ST-016	0	-	1000	fer-1	claude-code
+1796357326	claim	ST-016	0	-	3000	fer-1	claude-code
+1796357329	inbox	-	0	-	1000	fer-1	claude-code
+1796357353	status	ST-016	0	-	1000	fer-1	claude-code
+1796357539	red	ST-016	0	-	3000	fer-1	claude-code
+1796357374	inbox	-	0	-	1000	fer-1	claude-code
+1796357375	status	-	0	-	1000	fer-1	claude-code
+1796357414	inbox	-	0	-	3000	fer-1	claude-code
+1796357516	done	ST-016	0	-	5000	fer-1	claude-code
+1796357521	msg	-	0	-	2000	fer-1	claude-code
+1796357523	checkpoint	ST-016	0	-	2000	fer-1	claude-code
+1796357529	learn	-	0	-	2000	fer-1	claude-code

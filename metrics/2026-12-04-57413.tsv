@@ -1,5 +1,6 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796353586	start	-	1	-	5000	-	cursor
 1796353586	design	-	-	-	-	-	cursor
 1796353586	clock	-	0	-	0	-	cursor
@@ -22,3 +23,29 @@
 1796353617	next	-	0	-	2000	fer-1	claude-code
 1796353621	hook-digest	-	0	-	1000	-	claude-code
 1796353621	status	-	0	-	1000	fer-1	claude-code
+1796354342	bb	-	0	-	2000	fer-1	claude-code
+1796353751	next	-	0	-	1000	fer-1	claude-code
+1796353760	claim	ST-001	0	-	3000	fer-1	claude-code
+1796353763	inbox	-	0	-	1000	fer-1	claude-code
+1796353765	next	-	0	-	1000	fer-2	claude-code
+1796353774	claim	ST-002	0	-	3000	fer-2	claude-code
+1796353777	inbox	-	0	-	0	fer-2	claude-code
+1796354342	deploy	-	0	-	0	fer-1	claude-code
+1796353866	init-smoke	-	1	-	0	fer-1	claude-code
+1796353880	decision	ST-001	0	-	3000	fer-1	claude-code
+1796353882	init-smoke	-	0	-	11000	fer-1	claude-code
+1796354342	red	ST-002	0	-	2000	fer-2	claude-code
+1796353927	learn	-	0	-	2000	fer-1	claude-code
+1796353980	checkpoint	ST-001	0	-	2000	fer-1	claude-code
+1796353986	inbox	-	0	-	0	fer-1	claude-code
+1796354006	done	ST-001	0	-	4000	fer-1	claude-code
+1796354016	checkpoint	ST-001	0	-	2000	fer-1	claude-code
+1796354342
+1796354018	next	-	1	-	0	fer-1	claude-code
+1796354106	msg	-	0	-	2000	fer-2	claude-code
+1796354114	checkpoint	ST-002	0	-	2000	fer-2	claude-code
+1796354186	plan	-	2	error	0	Fer	claude-code
+1796354295	inbox	-	0	-	0	fer-2	claude-code
+1796354317	done	ST-002	0	-	4000	fer-2	claude-code
+1796354321	checkpoint	ST-002	0	-	2000	fer-2	claude-code
+1796354336	review	ST-001	0	-	2000	fer-2	claude-code

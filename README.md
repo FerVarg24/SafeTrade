@@ -4,6 +4,8 @@ SafeTrade hace seguras las compraventas entre desconocidos en la Ciudad de Méxi
 
 Este repositorio es el prototipo del pitch de FEPI (ESCOM-IPN).
 
+**En vivo:** <https://safetrade-cdmx.vercel.app> · para presentar, abre [`/presentador`](https://safetrade-cdmx.vercel.app/presentador), pulsa «Reiniciar demo» y abre una pestaña como Gael y otra como Daniela.
+
 ## Cómo correrlo
 
 ```bash
@@ -12,6 +14,8 @@ npm run dev
 ```
 
 Abre <http://localhost:3000>.
+
+Para volver a publicar en Vercel después de un cambio: `npx vercel@latest --prod --yes` desde la carpeta del repo.
 
 ## Qué es simulado
 

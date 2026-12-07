@@ -75,7 +75,7 @@ Subagents-Per-Machine: 8
 Subagent-Burst-Per-Minute: 6
 Max-Worktree-Agents: 6
 Blackbox: on
-Live-URL: -
+Live-URL: https://safetrade-cdmx.vercel.app
 Additive-Paths: -
 UI-Paths: -
 Test-First: no
